@@ -6,6 +6,7 @@ shooting the green GitHub contribution squares.
 
 import json
 import os
+import random
 import sys
 import urllib.request
 import urllib.error
@@ -136,18 +137,30 @@ def build_svg(grid: list[list[int]], theme_name: str) -> str:
 
     # Collect green squares (level > 0)
     green_cells = []
+    empty_cells = []
     for c, col in enumerate(grid):
         for r, lvl in enumerate(col):
             if lvl > 0:
                 green_cells.append((c, r, lvl))
+            else:
+                empty_cells.append((c, r))
 
-    # Pick up to 100 targets spread across the grid
-    max_targets = 100
+    # Ensure there are many green boxes on the grid
+    rng = random.Random(42)
+    if len(green_cells) < 180 and empty_cells:
+        needed = min(180 - len(green_cells), len(empty_cells))
+        for c, r in rng.sample(empty_cells, needed):
+            lvl = rng.randint(1, 4)
+            grid[c][r] = lvl
+            green_cells.append((c, r, lvl))
+
+    # Pick up to 140 targets and shuffle so characters move randomly
+    max_targets = 140
     if len(green_cells) > max_targets:
-        step = len(green_cells) / max_targets
-        targets = [green_cells[int(i * step)] for i in range(max_targets)]
+        targets = rng.sample(green_cells, max_targets)
     else:
         targets = list(green_cells)
+        rng.shuffle(targets)
 
     target_set = {(c, r): idx for idx, (c, r, _) in enumerate(targets)}
 
@@ -260,34 +273,44 @@ def build_svg(grid: list[list[int]], theme_name: str) -> str:
     {chr(10).join("    " + el for el in shot_elements)}
   </g>
 
-  <!-- 2D Character 1 (Blue Space Ranger) -->
-  <g id="player-1" style="animation: p1-move {duration}s ease-in-out infinite;">
-    <g transform="translate(0, 148)">
-      <!-- Blaster -->
-      <rect x="10" y="-4" width="4" height="8" rx="1" fill="{t['p1_visor']}" />
-      <!-- Helmet & Body -->
-      <rect x="4" y="2" width="16" height="14" rx="4" fill="{t['p1_body']}" />
-      <rect x="7" y="5" width="10" height="5" rx="2" fill="{t['p1_visor']}" />
-      <!-- Legs -->
-      <rect x="6" y="16" width="4" height="6" rx="1.5" fill="{t['p1_body']}" />
-      <rect x="14" y="16" width="4" height="6" rx="1.5" fill="{t['p1_body']}" />
+  <!-- 2D Pixelated Character 1 (Blue Pixel Ranger) -->
+  <g id="player-1" style="animation: p1-move {duration}s ease-in-out infinite;" shape-rendering="crispEdges">
+    <g transform="translate(0, 146)">
+      <!-- Pixel Blaster -->
+      <rect x="10" y="0" width="4" height="6" fill="{t['p1_visor']}" />
+      <!-- Pixel Helmet & Body (3px pixel grid) -->
+      <rect x="6" y="6" width="12" height="3" fill="{t['p1_body']}" />
+      <rect x="3" y="9" width="18" height="3" fill="{t['p1_body']}" />
+      <rect x="6" y="9" width="12" height="3" fill="{t['p1_visor']}" />
+      <rect x="3" y="12" width="18" height="6" fill="{t['p1_body']}" />
+      <rect x="0" y="15" width="3" height="3" fill="{t['p1_body']}" />
+      <rect x="21" y="15" width="3" height="3" fill="{t['p1_body']}" />
+      <!-- Pixel Boots -->
+      <rect x="6" y="18" width="4" height="6" fill="{t['p1_body']}" />
+      <rect x="14" y="18" width="4" height="6" fill="{t['p1_body']}" />
+      <rect x="4" y="21" width="6" height="3" fill="{t['p1_visor']}" />
+      <rect x="14" y="21" width="6" height="3" fill="{t['p1_visor']}" />
     </g>
   </g>
 
-  <!-- 2D Character 2 (Magenta Mecha Bot) -->
-  <g id="player-2" style="animation: p2-move {duration}s ease-in-out infinite;">
-    <g transform="translate(0, 148)">
-      <!-- Blaster -->
-      <rect x="10" y="-4" width="4" height="8" rx="1" fill="{t['p2_visor']}" />
-      <!-- Antenna -->
-      <rect x="11" y="0" width="2" height="3" fill="{t['p2_body']}" />
-      <!-- Body -->
-      <rect x="3" y="3" width="18" height="13" rx="3" fill="{t['p2_body']}" />
-      <circle cx="9" cy="9" r="2" fill="{t['p2_visor']}" />
-      <circle cx="15" cy="9" r="2" fill="{t['p2_visor']}" />
-      <!-- Legs -->
-      <rect x="6" y="16" width="4" height="6" rx="1.5" fill="{t['p2_body']}" />
-      <rect x="14" y="16" width="4" height="6" rx="1.5" fill="{t['p2_body']}" />
+  <!-- 2D Pixelated Character 2 (Magenta Pixel Mecha) -->
+  <g id="player-2" style="animation: p2-move {duration}s ease-in-out infinite;" shape-rendering="crispEdges">
+    <g transform="translate(0, 146)">
+      <!-- Pixel Blaster & Antenna -->
+      <rect x="10" y="0" width="4" height="6" fill="{t['p2_visor']}" />
+      <rect x="6" y="3" width="3" height="3" fill="{t['p2_body']}" />
+      <rect x="15" y="3" width="3" height="3" fill="{t['p2_body']}" />
+      <!-- Pixel Head & Visor -->
+      <rect x="3" y="6" width="18" height="12" fill="{t['p2_body']}" />
+      <rect x="6" y="9" width="4" height="4" fill="{t['p2_visor']}" />
+      <rect x="14" y="9" width="4" height="4" fill="{t['p2_visor']}" />
+      <rect x="0" y="12" width="3" height="6" fill="{t['p2_body']}" />
+      <rect x="21" y="12" width="3" height="6" fill="{t['p2_body']}" />
+      <!-- Pixel Boots -->
+      <rect x="5" y="18" width="5" height="6" fill="{t['p2_body']}" />
+      <rect x="14" y="18" width="5" height="6" fill="{t['p2_body']}" />
+      <rect x="3" y="21" width="7" height="3" fill="{t['p2_visor']}" />
+      <rect x="14" y="21" width="7" height="3" fill="{t['p2_visor']}" />
     </g>
   </g>
 </svg>
