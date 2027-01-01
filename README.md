@@ -24,10 +24,6 @@
 </p>
 
 <p align="center">
-  I have graduated with a Bachelor of Science in Information Technology from Jomo Kenyatta University of Agriculture and Technology (JKUAT), and I work across software and systems engineering, web and API development, networking infrastructure, systems support, and data analytics.
-</p>
-
-<p align="center">
   <a href="https://keithnk.netlify.app/contact">
     <img src="https://img.shields.io/badge/Get_in_Touch-0A66C2?style=for-the-badge" alt="Get in Touch" />
   </a>
