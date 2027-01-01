@@ -160,18 +160,6 @@ Technical support and engineering across software systems, networks, databases, 
 
 ---
 
-## Featured Projects
-
-| Project | Stack | Description |
-| --- | --- | --- |
-| [`chess4fun`](https://github.com/knk254/chess4fun) | Rust | Bitboard chess engine in Rust with Magic Bitboards, PVS, Lazy SMP, PeSTO/NNUE, and interactive UI. |
-| [`mpesa-billing`](https://github.com/knk254/mpesa-billing) | TypeScript | Sandbox application for testing Safaricom M-Pesa Daraja STK Push payments. |
-| [`KM_Surveys`](https://github.com/knk254/KM_Surveys) | HTML | Web-based survey application. |
-
-View more work at [keithnk.netlify.app/projects](https://keithnk.netlify.app/projects).
-
----
-
 ## Connect
 
 - [Get in Touch](https://keithnk.netlify.app/contact)
