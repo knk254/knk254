@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 150" width="840" height="150" role="img" aria-labelledby="title desc">
+  <title id="title">Keith Njuguna — Systems and Network Pipeline Footer</title>
+  <desc id="desc">Animated light-theme footer displaying online status telemetry, a flowing five-node pipeline across Code, Network, Systems, Data, and Cloud, a terminal sign-off line, and layered looping waves.</desc>
+
+  <defs>
+    <clipPath id="card-clip">
+      <rect x="1" y="1" width="838" height="148" rx="9.5" />
+    </clipPath>
+    <pattern id="dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="0.9" fill="#d0d7de" />
+    </pattern>
+  </defs>
+
+  <style>
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    @keyframes pulse-ring {
+      0% { transform: scale(1); opacity: 0.75; }
+      70% { transform: scale(2.8); opacity: 0; }
+      100% { transform: scale(2.8); opacity: 0; }
+    }
+
+    .status-halo {
+      transform-origin: 30px 22px;
+      animation: pulse-ring 2.4s ease-out infinite;
+    }
+
+    @keyframes signal-bar {
+      0%, 100% { transform: scaleY(0.3); opacity: 0.55; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+
+    .sig-1 { transform-origin: 781.75px 27px; animation: signal-bar 1.4s ease-in-out infinite 0s; }
+    .sig-2 { transform-origin: 787.75px 27px; animation: signal-bar 1.4s ease-in-out infinite -0.25s; }
+    .sig-3 { transform-origin: 793.75px 27px; animation: signal-bar 1.4s ease-in-out infinite -0.5s; }
+    .sig-4 { transform-origin: 799.75px 27px; animation: signal-bar 1.4s ease-in-out infinite -0.75s; }
+    .sig-5 { transform-origin: 805.75px 27px; animation: signal-bar 1.4s ease-in-out infinite -1s; }
+
+    @keyframes packet-fwd {
+      from { stroke-dashoffset: 68; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes packet-rev {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: 68; }
+    }
+
+    .trace-fwd {
+      stroke-dasharray: 14 54;
+      animation: packet-fwd 2.2s linear infinite;
+    }
+
+    .trace-rev {
+      stroke-dasharray: 10 58;
+      animation: packet-rev 3s linear infinite;
+    }
+
+    .d-0 { animation-delay: 0s; }
+    .d-1 { animation-delay: -0.55s; }
+    .d-2 { animation-delay: -1.1s; }
+    .d-3 { animation-delay: -1.65s; }
+
+    @keyframes node-pulse {
+      0%, 100% { opacity: 0.86; }
+      50% { opacity: 1; }
+    }
+
+    .node-dot-1 { animation: node-pulse 2.6s ease-in-out infinite 0s; }
+    .node-dot-2 { animation: node-pulse 2.6s ease-in-out infinite -0.52s; }
+    .node-dot-3 { animation: node-pulse 2.6s ease-in-out infinite -1.04s; }
+    .node-dot-4 { animation: node-pulse 2.6s ease-in-out infinite -1.56s; }
+    .node-dot-5 { animation: node-pulse 2.6s ease-in-out infinite -2.08s; }
+
+    @keyframes node-glow {
+      0%, 100% { stroke-opacity: 0.55; }
+      50% { stroke-opacity: 1; }
+    }
+
+    .pill-1 { animation: node-glow 2.6s ease-in-out infinite 0s; }
+    .pill-2 { animation: node-glow 2.6s ease-in-out infinite -0.52s; }
+    .pill-3 { animation: node-glow 2.6s ease-in-out infinite -1.04s; }
+    .pill-4 { animation: node-glow 2.6s ease-in-out infinite -1.56s; }
+    .pill-5 { animation: node-glow 2.6s ease-in-out infinite -2.08s; }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .cursor {
+      animation: blink 1.1s step-end infinite;
+    }
+
+    @keyframes wave-left-420 {
+      from { transform: translateX(0px); }
+      to { transform: translateX(-420px); }
+    }
+
+    @keyframes wave-right-280 {
+      from { transform: translateX(-280px); }
+      to { transform: translateX(0px); }
+    }
+
+    .wave-1 { animation: wave-left-420 9s linear infinite; }
+    .wave-2 { animation: wave-right-280 7s linear infinite; }
+    .wave-3 { animation: wave-left-420 12s linear infinite -4s; }
+  </style>
+
+  <!-- Outer Card -->
+  <rect x="0.5" y="0.5" width="839" height="149" rx="10" fill="#ffffff" stroke="#e1e4e8" />
+
+  <g clip-path="url(#card-clip)">
+    <!-- Subtle Dot Matrix Background -->
+    <rect x="0" y="0" width="840" height="150" fill="url(#dot-grid)" />
+
+    <!-- Top Telemetry Bar -->
+    <circle cx="30" cy="22" r="3.5" fill="none" stroke="#2da44e" stroke-width="1.4" class="status-halo" />
+    <circle cx="30" cy="22" r="3.5" fill="#2da44e" />
+    <text x="42" y="26" class="mono" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#2da44e">SYSTEMS ONLINE</text>
+
+    <text x="770" y="26" text-anchor="end" class="mono" font-size="10.5" letter-spacing="0.8" fill="#57606a">KNK254 // KE</text>
+    <rect x="780" y="15" width="3.5" height="12" rx="1.5" fill="#0969da" class="sig-1" />
+    <rect x="786" y="15" width="3.5" height="12" rx="1.5" fill="#2da44e" class="sig-2" />
+    <rect x="792" y="15" width="3.5" height="12" rx="1.5" fill="#fb8500" class="sig-3" />
+    <rect x="798" y="15" width="3.5" height="12" rx="1.5" fill="#bf3989" class="sig-4" />
+    <rect x="804" y="15" width="3.5" height="12" rx="1.5" fill="#0969da" class="sig-5" />
+
+    <!-- Pipeline Base Traces -->
+    <g stroke="#e1e4e8" stroke-width="1.5" stroke-linecap="round">
+      <line x1="146" y1="62" x2="214" y2="62" />
+      <line x1="306" y1="62" x2="374" y2="62" />
+      <line x1="466" y1="62" x2="534" y2="62" />
+      <line x1="626" y1="62" x2="694" y2="62" />
+    </g>
+
+    <!-- Return Base Traces (subtle) -->
+    <g stroke="#e1e4e8" stroke-width="1" stroke-opacity="0.7" stroke-linecap="round">
+      <line x1="146" y1="67" x2="214" y2="67" />
+      <line x1="306" y1="67" x2="374" y2="67" />
+      <line x1="466" y1="67" x2="534" y2="67" />
+      <line x1="626" y1="67" x2="694" y2="67" />
+    </g>
+
+    <!-- Forward Animated Packet Streams -->
+    <g fill="none" stroke-width="2" stroke-linecap="round">
+      <line x1="146" y1="62" x2="214" y2="62" stroke="#0969da" class="trace-fwd d-0" />
+      <line x1="306" y1="62" x2="374" y2="62" stroke="#2da44e" class="trace-fwd d-1" />
+      <line x1="466" y1="62" x2="534" y2="62" stroke="#fb8500" class="trace-fwd d-2" />
+      <line x1="626" y1="62" x2="694" y2="62" stroke="#bf3989" class="trace-fwd d-3" />
+    </g>
+
+    <!-- Return Animated Packet Streams -->
+    <g fill="none" stroke-width="1.2" stroke-opacity="0.5" stroke-linecap="round">
+      <line x1="146" y1="67" x2="214" y2="67" stroke="#2da44e" class="trace-rev d-1" />
+      <line x1="306" y1="67" x2="374" y2="67" stroke="#fb8500" class="trace-rev d-2" />
+      <line x1="466" y1="67" x2="534" y2="67" stroke="#bf3989" class="trace-rev d-3" />
+      <line x1="626" y1="67" x2="694" y2="67" stroke="#0969da" class="trace-rev d-0" />
+    </g>
+
+    <!-- Pipeline Nodes -->
+    <g class="node-dot-1">
+      <rect x="54" y="49" width="92" height="26" rx="13" fill="#f6f8fa" stroke="#0969da" stroke-width="1.3" class="pill-1" />
+      <circle cx="69" cy="62" r="3" fill="#0969da" />
+      <text x="106" y="65.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" letter-spacing="0.8" fill="#24292f">CODE</text>
+    </g>
+
+    <g class="node-dot-2">
+      <rect x="214" y="49" width="92" height="26" rx="13" fill="#f6f8fa" stroke="#2da44e" stroke-width="1.3" class="pill-2" />
+      <circle cx="229" cy="62" r="3" fill="#2da44e" />
+      <text x="266" y="65.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" letter-spacing="0.8" fill="#24292f">NETWORK</text>
+    </g>
+
+    <g class="node-dot-3">
+      <rect x="374" y="49" width="92" height="26" rx="13" fill="#f6f8fa" stroke="#fb8500" stroke-width="1.3" class="pill-3" />
+      <circle cx="389" cy="62" r="3" fill="#fb8500" />
+      <text x="426" y="65.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" letter-spacing="0.8" fill="#24292f">SYSTEMS</text>
+    </g>
+
+    <g class="node-dot-4">
+      <rect x="534" y="49" width="92" height="26" rx="13" fill="#f6f8fa" stroke="#bf3989" stroke-width="1.3" class="pill-4" />
+      <circle cx="549" cy="62" r="3" fill="#bf3989" />
+      <text x="586" y="65.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" letter-spacing="0.8" fill="#24292f">DATA</text>
+    </g>
+
+    <g class="node-dot-5">
+      <rect x="694" y="49" width="92" height="26" rx="13" fill="#f6f8fa" stroke="#0969da" stroke-width="1.3" class="pill-5" />
+      <circle cx="709" cy="62" r="3" fill="#0969da" />
+      <text x="746" y="65.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" letter-spacing="0.8" fill="#24292f">CLOUD</text>
+    </g>
+
+    <!-- Terminal Sign-Off Line -->
+    <text x="420" y="103" text-anchor="middle" class="mono" font-size="12.5">
+      <tspan fill="#2da44e" font-weight="700">&gt;</tspan><tspan fill="#24292f"> Thanks for visiting — let&apos;s build something reliable </tspan><tspan fill="#0969da" font-weight="700" class="cursor">_</tspan>
+    </text>
+
+    <!-- Seamless Looping Waves -->
+    <path class="wave-1" fill="#0969da" fill-opacity="0.16"
+      d="M 0 126 Q 105 113, 210 126 T 420 126 T 630 126 T 840 126 T 1050 126 T 1260 126 L 1260 150 L 0 150 Z" />
+    <path class="wave-2" fill="#2da44e" fill-opacity="0.14"
+      d="M 0 132 Q 70 122, 140 132 T 280 132 T 420 132 T 560 132 T 700 132 T 840 132 T 980 132 T 1120 132 L 1120 150 L 0 150 Z" />
+    <path class="wave-3" fill="#bf3989" fill-opacity="0.11"
+      d="M 0 138 Q 105 130, 210 138 T 420 138 T 630 138 T 840 138 T 1050 138 T 1260 138 L 1260 150 L 0 150 Z" />
+  </g>
+</svg>
